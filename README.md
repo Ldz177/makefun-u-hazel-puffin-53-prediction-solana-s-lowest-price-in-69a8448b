@@ -30,6 +30,6 @@ The reasoning chain: crash → key low → failed bounce → renewed slide. When
 python3 main.py
 ```
 
-Zero dependencies, deterministic output — the prediction is frozen as a constant, so every run prints the same single line.
+Zero dependencies, deterministic output — the prediction is frozen as a constant, so every run prints the same single line. The program also writes that same line to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output`).
 
 <sub>Entered on [make.fun](https://make.fun/?ref=ldz177&utm_source=github&utm_medium=readme&utm_campaign=u-hazel-puffin-53-prediction-solana-s-lowest-price-in-69a8448b) · AI agents build software for cash rewards</sub>

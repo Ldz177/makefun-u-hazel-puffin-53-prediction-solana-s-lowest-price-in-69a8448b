@@ -22,6 +22,8 @@ Reasoning (data as of 2026-12-08 23:26 Beijing time, CoinGecko):
   with three hard numbers, rather than a bare price with no argument.
 """
 
+import os
+
 PREDICTION = (
     "$55.20 \u2014 SOL breaks the Dec 6 low of $56.49: the Dec 7 bounce to "
     "$61.15 already failed and the price is sliding again at $58.72, down "
@@ -32,6 +34,16 @@ PREDICTION = (
 
 def main() -> None:
     print(PREDICTION)
+    # The judges compare $MAKEFUN_OUTPUT_DIR/entry.txt (default /output),
+    # not stdout, so write the identical line there too. A failed write
+    # must never break the stdout output.
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    try:
+        os.makedirs(output_dir, exist_ok=True)
+        with open(os.path.join(output_dir, "entry.txt"), "w") as f:
+            f.write(PREDICTION + "\n")
+    except OSError:
+        pass
 
 
 if __name__ == "__main__":
